@@ -1,0 +1,15 @@
+name: flutter_web_ocr_app
+description: Flutter Web OCR App using Tesseract.js
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  js: ^0.6.4  # JS interop
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

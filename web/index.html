@@ -1,0 +1,26 @@
+<!-- web/index.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Flutter Web OCR</title>
+    
+    <script src="https://unpkg.com/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+    <script type="module">
+      window.extractTextFromImage = async function (imageBase64, callback) {
+        const { createWorker } = Tesseract;
+        const worker = await createWorker();
+        await worker.loadLanguage('eng');
+        await worker.initialize('eng');
+        const {
+          data: { text },
+        } = await worker.recognize(imageBase64);
+        await worker.terminate();
+        callback(text);
+      };
+    </script>
+  </head>
+  <body>
+    <script src="main.dart.js" type="application/javascript"></script>
+  </body>
+</html>
